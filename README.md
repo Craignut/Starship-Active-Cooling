@@ -2,7 +2,9 @@
 
 **CONCEPT — not SpaceX hardware**
 
-**Published 26 Dec 2026 (AEDT)** on `Craignut/Starship-Active-Cooling`, signed off by Craig Hoenderop. Craig Hoenderop's "fix all" (26 Dec 2026) locks S1 Option A, S4 and S3 as the Rev 1.8 baseline.
+**Current paper: Rev 1.9 — Published on GitHub (`Craignut/Starship-Active-Cooling`), 26 Dec 2026 — signed off by Craig Hoenderop.** Rev 1.9 specifies the windward hull-side board as the `10.5 mm` rigid `100%` inorganic nano-microporous refractory board (`1200 °C` grade), retained by robotic capacitor-discharge (CD) stud-welded pins with ceramic retaining caps (Section 10.1A). Governing acreage peak `231.2 °C` at `400 kg/m³`, `7.2 °C` cooler than Rev 1.8 `238.4 °C` (`DERIVED`). Nominal board mass unchanged from Rev 1.8 (`0.0 kg` delta). The locked Rev 1.8 crown stack is unchanged. The §10.1A open engineering items (3-D post-foot recheck, CD-pin weld-foot check, coupon tests) remain open.
+
+Rev 1.8 was published 26 Dec 2026 (AEDT) on `Craignut/Starship-Active-Cooling`, signed off by Craig Hoenderop, and is kept on `main` below. Craig Hoenderop's "fix all" (26 Dec 2026) locks S1 Option A, S4 and S3 as the Rev 1.8 baseline.
 
 > [!IMPORTANT]
 > **Errata, Rev 1.7 → Rev 1.8 (26 Dec 2026), locked by "fix all":**
@@ -19,6 +21,11 @@
 > - **S2 / S21:** Flight 16 coolant closure and descent-soak note added. LN₂ stands; LCH₄ and LOX are HARD KILL; He and CO₂ FAIL. The 1.0× Mode A case on `519.7 m²` uses `27.57 t`, which fits the locked `28.68 t` usable capacity. Descent / post-entry soak remains `UNKNOWN`.
 
 ## Paper
+
+- [Ship_Station_Starship_Active_Cooling_Rev1.9.md](Ship_Station_Starship_Active_Cooling_Rev1.9.md) — Rev 1.9, published 26 Dec 2026 (AEDT), signed off by Craig Hoenderop.
+- [Ship_Station_Starship_Active_Cooling_Rev1.9.pdf](Ship_Station_Starship_Active_Cooling_Rev1.9.pdf) — Rev 1.9 PDF, published 26 Dec 2026 (AEDT).
+
+## Previous revision (archived, kept on `main`)
 
 - [Ship_Station_Starship_Active_Cooling_Rev1.8.md](Ship_Station_Starship_Active_Cooling_Rev1.8.md) — Rev 1.8, published 26 Dec 2026 (AEDT).
 - [Ship_Station_Starship_Active_Cooling_Rev1.8.pdf](Ship_Station_Starship_Active_Cooling_Rev1.8.pdf) — Rev 1.8 PDF, published 26 Dec 2026 (AEDT).
@@ -68,5 +75,17 @@ Viewed 26 Dec 2026. Each carries "CONCEPT — not SpaceX hardware" and no person
 3. 25 Dec 2026, 5:27 PM AEDT — [leeward orbital view, S39 nose cap](renders/03_ship_station_v3_leeward_orbit_x_s39_2560x1440.png)
 
 ![Ship Station Starship V3 leeward orbital view, S39 nose cap, 25 Dec 2026 5:27 PM AEDT](renders/03_ship_station_v3_leeward_orbit_x_s39_2560x1440.png)
+
+## Rev 1.9 renders (chronological, earliest first)
+
+Signed off by Craig Hoenderop, 26 Dec 2026. Each carries "CONCEPT — not SpaceX hardware" and no personal name. The historical render `02_ship_station_tile21_collector_cad_p2.png` (24 Dec 2026) is kept unchanged; the brand-cleaned Rev 1.9 collector CAD is a new file.
+
+1. 26 Dec 2026, 2:17 PM AEDT — [Ship Station Rev 1.9 Tile 21 collector CAD, pass 2, brand-cleaned](renders/29_ship_station_rev19_collector_cad_p2.png)
+
+![Ship Station Rev 1.9 Tile 21 collector CAD, pass 2, brand-cleaned, 26 Dec 2026 2:17 PM AEDT](renders/29_ship_station_rev19_collector_cad_p2.png)
+
+2. 26 Dec 2026, 2:17 PM AEDT — [Ship Station Rev 1.9 windward stack and board-pin cross-section](renders/30_ship_station_rev19_windward_stack_cross_section.png)
+
+![Ship Station Rev 1.9 windward stack and board-pin cross-section, 26 Dec 2026 2:17 PM AEDT](renders/30_ship_station_rev19_windward_stack_cross_section.png)
 
 > **No item in this design is locked without Craig Hoenderop's explicit sign-off.** S1 Option A, S3 and S4 are locked by his "fix all" on 26 Dec 2026.
