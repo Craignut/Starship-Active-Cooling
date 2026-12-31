@@ -592,6 +592,7 @@ This concept evolves from the Sodium Chill Hull studies [1]–[6] (`Craignut/sta
   - Added 425 °C hull-skin check; working baseline set to 10.5 mm microporous refractory board (1200 °C grade), post bolted straight to hull, no zirconia foot pad (working baseline inputs); through-bolt caution (Section 10.1).
   - **Superseded Rev 1.5 figures:** the 20 Dec cut-back window 4.27–9.90 min and its 869.3 °C panel peak (mean-fluid basis, `DERIVED`) are superseded by the 24 Dec hot-outlet-wall recheck, which finds that window fails 870 °C at 1.33×; replaced by the ±30 s schedules 4.19–9.90 min (1.0×) and 3.71–11.26 min (1.33×) (Section 10.2). The Rev 1.5 "10.5 mm max" board wording is replaced by the 10.5 mm working baseline.
   - Added Mars ISRU LN₂ cross-reference (Section 12); updated open items (Section 13).
+- 31 Dec 2026: runners corrected to 162.4°/197.6° and QD band to 3.1–4.9 m per Ship v4 lock (DERIVED).
 
 ---
 
@@ -774,8 +775,8 @@ Vent screen mass, noted separately and not included above (**superseded 2:23 PM 
 
 | Order | File time (AEDT) | Visual | File | What it shows | Rev 1.8 status |
 |---|---|---|---|---|---|
-| 1 | 25 Dec 2026 1:47 PM | Ship S1: V3 leeward 180° port alignment | `01_ship_station_s1_v3_leeward_port_alignment.png` | No outer side chines; twin centre downrunners `167° / 193°` (drawn 2.4–35 m); split LCH4 / LOX QD plate at `180°`, `z 2.6–3.5 m`, main connectors `~3.0 m` (left-vs-right LCH4 / LOX assignment `UNKNOWN`); 4 locating points: forward `140° / 220°` (`z 34.5 m`), aft `156° / 204°` (`z 2.55 m`); docking housings point straight out parallel to `180°` | Not embedded: prints a personal name in the footer and has no CONCEPT line (S11). Docking points to be labelled female sockets (S10) |
-| 2 | 25 Dec 2026 5:24 PM | Ship — Starship V3 Leeward (180°) hero, S39 nose cap | `renders/01_ship_v3_leeward_hero_s39_2560x1440.png` (Figure 1, Section 1A.3) | Twin `167° / 193°` half-round leeward centre raceways, zero outer side chines, `180°` split LCH4/LOX aft QD plate (with aft zoom inset), 4 parallel-to-`180°` docking housings (labelled "female sockets" on the updated image), 8 shoulder stations, each with 8 direct perforated round OD 145 mm barrel tips (`DERIVED` count); S39 full-wrap tiled nose cap; footer `CONCEPT — not SpaceX hardware • 25 Dec 2026` | Embedded in Rev 1.8. The 2:05 PM AEDT lock applied to the earlier image saved at 2:03 PM under the same file name; that file was later regenerated with the barrel tips (archived pre-barrel-tip copy saved 4:42 PM) and again at 5:24 PM (S39 cap). Re-lock needed (S9) |
+| 1 | 25 Dec 2026 1:47 PM | Ship S1: V3 leeward 180° port alignment | `01_ship_station_s1_v3_leeward_port_alignment.png` | No outer side chines; twin centre downrunners `162.4° / 197.6°` (drawn 2.4–35 m); split LCH4 / LOX QD plate at `180°`, `z 3.1–4.9 m`, main connectors `~3.0 m` (left-vs-right LCH4 / LOX assignment `UNKNOWN`); 4 locating points: forward `140° / 220°` (`z 34.5 m`), aft `156° / 204°` (`z 2.55 m`); docking housings point straight out parallel to `180°` | Not embedded: prints a personal name in the footer and has no CONCEPT line (S11). Docking points to be labelled female sockets (S10) |
+| 2 | 25 Dec 2026 5:24 PM | Ship — Starship V3 Leeward (180°) hero, S39 nose cap | `renders/01_ship_v3_leeward_hero_s39_2560x1440.png` (Figure 1, Section 1A.3) | Twin `162.4° / 197.6°` half-round leeward centre raceways, zero outer side chines, `180°` split LCH4/LOX aft QD plate (with aft zoom inset), 4 parallel-to-`180°` docking housings (labelled "female sockets" on the updated image), 8 shoulder stations, each with 8 direct perforated round OD 145 mm barrel tips (`DERIVED` count); S39 full-wrap tiled nose cap; footer `CONCEPT — not SpaceX hardware • 25 Dec 2026` | Embedded in Rev 1.8. The 2:05 PM AEDT lock applied to the earlier image saved at 2:03 PM under the same file name; that file was later regenerated with the barrel tips (archived pre-barrel-tip copy saved 4:42 PM) and again at 5:24 PM (S39 cap). Re-lock needed (S9) |
 | 3 | 25 Dec 2026 5:24 PM | Ship — Starship V3 windward orbital view, S39 nose cap | `renders/02_ship_v3_windward_orbit_x_s39_2560x1440.png` (Figure 2, Section 1A.3) | 4 active-cooled belly zones, bare `316H` tubes and `5°` flush ramps; shoulder exhaust | Embedded in Rev 1.8 |
 | 4 | 25 Dec 2026 5:27 PM | Ship — Starship V3 leeward orbital view, S39 nose cap | `renders/03_ship_v3_leeward_orbit_x_s39_2560x1440.png` (Figure 3, Section 1A.3) | Leeward shoulder exhaust; S39 full-wrap tiled nose cap | Embedded in Rev 1.8 |
 
@@ -867,7 +868,7 @@ Aero package: `7,074.5 − 554 + 99 = 6,619.5 kg` nominal (`6,718.5 kg` at `2×`
 
 #### 16.11.8 Open item
 
-- **3D hypersonic leeward wake recirculation** of hot `N₂` back onto the `304L` leeward skin or the `167° / 193°` raceways: **`UNKNOWN`**, pending external Mach 20+ 3D CFD/DSMC. It cannot be run on the local 8-core / 15 GB workstation.
+- **3D hypersonic leeward wake recirculation** of hot `N₂` back onto the `304L` leeward skin or the `162.4° / 197.6°` raceways: **`UNKNOWN`**, pending external Mach 20+ 3D CFD/DSMC. It cannot be run on the local 8-core / 15 GB workstation.
 
 ---
 
@@ -944,7 +945,7 @@ Mode A: the tube floats uncooled in the flow window, held at the hot-outlet wall
 10. Forced-flow dryout CHF and density-wave instability in the `ID 8.6 mm` tubes. (`UNKNOWN`, open item)
 11. Rev 1.6 open items not closed on 25 Dec 2026 remain open (Section 13), except those superseded by Section 16.
 12. Ramp local-heating multipliers (`1.047×` laminar / `1.075×` turbulent) rechecked on the `1.566 m` `5°` ramp (`UNKNOWN`).
-13. 3D hypersonic leeward wake recirculation of hot `N₂` back onto the `304L` leeward skin or `167° / 193°` raceways: `UNKNOWN`, pending external Mach 20+ 3D CFD/DSMC (Section 16.11).
+13. 3D hypersonic leeward wake recirculation of hot `N₂` back onto the `304L` leeward skin or `162.4° / 197.6°` raceways: `UNKNOWN`, pending external Mach 20+ 3D CFD/DSMC (Section 16.11).
 14. Assignment of the `2` tubes left over from `1,346 / 8 = 168.25` in the 1-in-8 tie-in: `UNKNOWN` (Section 16.11).
 15. Ship 39 nosecone tile boundary (Section 16.12): nose-cap boundary station, clock extent and area `UNKNOWN` (not measured from the photo); thermal-zone area figures (`519.7 m²` V4 windward area) and the nose-cone windward area split to be re-checked against the full-wrap tiled nose cap — flagged for Allen.
 16. **Rev 1.8 locked:** S1 Option A. Split B1 usable LN₂ **`28.68 t`**, dry **`9,244.0 kg`**, wet **`38.882 t`**, closing `84.89 kg/s × 5.63 min` with purely passive chokes. Option B (`27.32 t` + active throttling, `UNKNOWN`) is the discarded alternative (Section 1A.1). Axial fit of the `+239 mm` pocket tanks remains `UNKNOWN`.
