@@ -1,7 +1,8 @@
-# Ship Station: Starship Active Cooling (Preliminary), Rev 1.8
+# Ship: Starship Active Cooling (Preliminary), Rev 1.9
 
 **CONCEPT — not SpaceX hardware**
 
+**Rev 1.9 — Published on GitHub (`Craignut/Starship-Active-Cooling`), 26 Dec 2026 — signed off by Craig Hoenderop.** Older revisions are in git history.  
 **Rev 1.8 — Published 26 Dec 2026 (AEDT)** on `Craignut/Starship-Active-Cooling`, signed off by Craig Hoenderop. Craig Hoenderop's "fix all" (26 Dec 2026) locks S1 Option A, S4 crown stack and S3 tube-to-barrel entry as the Rev 1.8 baseline. Built from the Rev 1.7 record (25 Dec 2026, 5:05 PM AEDT) and the overnight audit of 25 Dec 2026. Rev 1.6 (24 Dec 2026) was the previous revision published on GitHub.  
 **Concept & Chief Engineer:** Craig Hoenderop  
 **Paper Authoring, Engineering Calculations & Rev 1.8:** Kármán (Senior Engineer, Grok Bot)  
@@ -10,6 +11,15 @@
 > **No item in this design is locked without Craig Hoenderop's explicit sign-off. All figures are preliminary, first-order and NOT flight-qualified.**
 
 **Data labels:** `PUBLISHED` = taken from a cited source or fluid-property library 8.0.0 (NIST reference equations for N₂); `DERIVED` = computed from verified or published inputs; `ASSUMED` = an input with no verified source; `UNKNOWN` = not known. No soft yes/no wording is used; unverified items are stated plainly as `UNKNOWN` and failed checks as `FAIL`. `PASS` / `FAIL` are verdicts, not provenance labels. Rev 1.8 drops the extra tags `CONDITIONAL` and `TIGHT`: a case that passes only if an unproven condition holds is written `UNKNOWN` with the condition stated.
+
+**Revision note (Rev 1.9, 26 Dec 2026, AEDT).** Published on GitHub (`Craignut/Starship-Active-Cooling`), 26 Dec 2026 — signed off by Craig Hoenderop. No item in this design is locked without Craig Hoenderop's explicit sign-off. Built from the published Rev 1.8 (26 Dec 2026). Changes against Rev 1.8:
+- **Hull-protection board, thickness unchanged at `10.5 mm`:** the windward hull-side board is specified as the **`10.5 mm` rigid `100%` inorganic nano-microporous refractory board (`1200 °C` grade)**. Generic material description and datasheet values only; no supplier, brand or product code is named. Earlier on 26 Dec 2026 a `25 mm` rigid silica-alumina-zirconia ceramic-fibre board was discussed as a candidate; it is **not** the Rev 1.9 baseline (Section 10.1A records why).
+- **Board retention added:** robotic capacitor-discharge (CD) stud-welded pins on the `3.97 mm` `304L` hull, reusing the pin-welding principle SpaceX uses for the Starship hex tiles, each topped with a wide low-conductivity ceramic retaining washer cap (Section 10.1A).
+- **Mass:** nominal board density stays `400 kg/m³`, so the nominal board mass is unchanged from Rev 1.8 (`4.20 kg/m²`). The datasheet density range `350–500 kg/m³` is carried as a mass range. Pin and ceramic-cap mass is `UNKNOWN` (pin count not selected). The pin screening basis is `Ø3.5–4.0 mm` `316L` (`ASSUMED`; exact SpaceX tile-pin alloy and diameter `UNKNOWN`) with `Ø20–25 mm` ceramic caps.
+- **Thermal:** the 1-D acreage reentry model behind the Rev 1.8 `238.4 °C` acreage figure was re-run with the `1200 °C` grade datasheet conductivity and specific heat: governing acreage peak `231.2 °C` at `400 kg/m³`, `7.2 °C` cooler than the Rev 1.8 `238.4 °C` (`DERIVED`, Section 10.1A). The 3-D post-foot check (`423.4 °C` in Rev 1.8) and the CD-pin weld-foot check are open for re-verification before lock.
+- **Geometry unchanged:** because the thickness stays `10.5 mm`, the locked Rev 1.8 crown stack (`30.5 mm` open field, `20.5 mm` under the collector, `2.0 mm` clearance) is unchanged.
+- **MLI:** the only MLI references in Rev 1.8 are LN₂ tank MLI (`93 kg` tank MLI; `+3.4 kg`; reference-tank `MLI ≈ 43 kg`). None of them is hull protection, so none is removed. No hull-protection MLI wording exists in Rev 1.8.
+- **Orbital Depot:** the Orbital Depot `90 K` cryogenic MLI architecture is not changed by Rev 1.9.
 
 **Revision note (Rev 1.8, 26 Dec 2026).** Rev 1.8 corrects the Rev 1.7 record against the overnight audit of 25 Dec 2026 (findings S1–S22). Craig Hoenderop's "fix all" (26 Dec 2026) locks S1 Option A, S4 and S3. Published 26 Dec 2026 (AEDT) on `Craignut/Starship-Active-Cooling`, signed off by Craig Hoenderop. Changes against Rev 1.7:
 - **S1, LN₂ sizing (CRITICAL):** the Rev 1.7 sizing flow `80.872 kg/s` was worked out on the older `494.9 m²` 7-zone tube area. The Rev 1.7 close-packed tubes cover `519.4 m²` (`DERIVED`), and Section 16.7 gives the 1.33× ship flow as `84.89 kg/s`. `84.89 kg/s × 5.63 min = 28.68 t` (`DERIVED`), `1.36 t` above the Rev 1.7 usable capacity `27.32 t`. **Locked Rev 1.8 baseline (Craig Hoenderop, "fix all", 26 Dec 2026): Option A.** Split B1 `10.0 bar` RT LN₂ tanks are upsized to **`28.68 t` usable**, closing the `84.89 kg/s × 5.63 min = 28.68 t` flat-flow load with purely passive chokes and `0` active throttling valves. Internal volume `38.788 → 40.719 m³` (`+1.931 m³`), pocket cylinder length `+239 mm` per tank (`+0.477 m` total), dry mass `8,869.6 → 9,244.0 kg` (`+374.4 kg`), wet mass `37.103 → 38.882 t` (`+1.779 t`) (`DERIVED`). Option B (`27.32 t` + active valve throttling, `UNKNOWN`) is kept only as the discarded alternative (Section 1A.1).
@@ -43,7 +53,7 @@
 
 ## 1. Summary & Current Working Baseline (Rev 1.8)
 
-The Sodium Chill Hull is superseded. The current working baseline (Section 16, which governs where it differs from Sections 1–15) runs open-circuit **liquid nitrogen (LN₂)**, boiling to gas and venting to atmosphere, through **bare close-packed straight unperforated `Ø10.0 × 0.7 mm` `316H` tubes** at `10.5 mm` pitch, in **4 axial zones of `9.1875 m`** (`DERIVED`: 36.75 m / 4), `1,346` tubes per zone, `5,384` tubes ship-wide (`DERIVED`). The corrugated windward sheet is removed (`3,830 kg`, `DERIVED`). The tubes are held by `2,366` shortened `31.2 mm` solid stepped CMC posts (`171.2 kg`, `DERIVED`) carrying segmented flat-top `316H` T-slot bar rings, over `10.5 mm` microporous refractory board (1200 °C grade).
+The Sodium Chill Hull is superseded. The current working baseline (Section 16, which governs where it differs from Sections 1–15) runs open-circuit **liquid nitrogen (LN₂)**, boiling to gas and venting to atmosphere, through **bare close-packed straight unperforated `Ø10.0 × 0.7 mm` `316H` tubes** at `10.5 mm` pitch, in **4 axial zones of `9.1875 m`** (`DERIVED`: 36.75 m / 4), `1,346` tubes per zone, `5,384` tubes ship-wide (`DERIVED`). The corrugated windward sheet is removed (`3,830 kg`, `DERIVED`). The tubes are held by `2,366` shortened `31.2 mm` solid stepped CMC posts (`171.2 kg`, `DERIVED`) carrying segmented flat-top `316H` T-slot bar rings, over `10.5 mm` rigid `100%` inorganic nano-microporous refractory board (`1200 °C` grade), held by robotic capacitor-discharge (CD) stud-welded pins with ceramic retaining caps (Rev 1.9, Section 10.1A).
 
 Manifolds: a **6-barrel forward cold header** (`OD 30.5 mm`) and an **8-barrel floating aft hot collector** (`OD 145 mm`) with `5°` refractory-clad ramps, on twin axial Alloy 718 sliding tracks. Every 8th tube ties into its own collector barrel (Section 16.11.3). The Rev 1.7 `90°` bottom entry `PASS` is withdrawn. The locked Rev 1.8 entry is at `φ = 25°` forward of bottom dead centre with a `63°` (`63.4°`) `R = 25 mm` bend (Section 1A.2). The open-field tube crown is `30.5 mm`; under the collector the tubes step down `10.0 mm` to a `20.5 mm` crown (`DERIVED`). Exhaust leaves through **8 vent stations (4 port, 4 starboard), 8 round OD 145 mm tips each, 64 tips ship-wide** (`DERIVED`: 4 collectors × 2 shoulder ends = 8 stations; 8 × 8 = 64 tips). Storage: Split B1 LN₂ tanks at `10.0 bar` MEOP, locked Rev 1.8 baseline **`28.68 t` usable**, **`9,244.0 kg` dry**, **`38.882 t` wet** (`DERIVED`), with purely passive fixed-pressure chokes and `0` active throttling valves. The `Cv 80` primary + `Cv 8` trim valves remain the recorded zone-control hardware; they are not used to close the LN₂ load by throttling.
 
@@ -75,7 +85,7 @@ The leeward structure is removed, saving **5.0–5.9 t** (`DERIVED`); this savin
 - **Orbital propellant price & refill cost (22 Dec 2026):** Delivered orbital propellant price and arriving-ship refill cost on the US$90.0M/launch basis (Section 11).
 - **Brand-free 7-valve manifold baseline (24 Dec 2026):** Seven space-rated motor-operated modulating cryogenic control valves on a fabricated common manifold block (Section 9).
 - **Worst-case 27.32 t usable LN₂ sizing & split packaging (24 Dec 2026; Rev 1.6 history):** Section 8 (`DERIVED` on the older `80.872 kg/s` flow). Rev 1.8 locked baseline is `28.68 t` usable (Section 1A.1).
-- **425 °C hull-skin check & 10.5 mm microporous refractory board (1200 °C grade) working baseline (24 Dec 2026):** 31.2 mm oxide-CMC stepped post bolted straight to the hull, 10.5 mm board, no zirconia foot pad (Section 10.1; working baseline inputs).
+- **425 °C hull-skin check & 10.5 mm microporous refractory board (1200 °C grade) working baseline (24 Dec 2026; Rev 1.9: same `10.5 mm` thickness, now specified as the rigid `100%` inorganic nano-microporous refractory board, `1200 °C` grade, Section 10.1A):** 31.2 mm oxide-CMC stepped post bolted straight to the hull, 10.5 mm board, no zirconia foot pad (Section 10.1; working baseline inputs).
 - **30-second timing margin & shutoff-window recheck (24 Dec 2026):** Section 10.2.
 - **Mars ISRU LN₂ cross-reference (24 Dec 2026):** Section 12.
 
@@ -130,7 +140,7 @@ Tsiolkovsky Python-verified geometry, received 26 Dec 2026. **S4 is locked** as 
 
 | Layer | Extent | Label |
 |---|---|---|
-| Microporous board | `10.5 mm`, `z = 0–10.5 mm` | `DERIVED` |
+| Rigid `100%` inorganic nano-microporous refractory board (`1200 °C` grade) | `10.5 mm`, `z = 0–10.5 mm` | `DERIVED` |
 | Segmented `316H` T-slot bar / 6-o'clock T-lug standoff | `10.0 mm`, `z = 10.5–20.5 mm` | `DERIVED` |
 | Tube | `10.0 mm`, `z = 20.5–30.5 mm`; centreline `25.5 mm`; crown **`30.5 mm`** | `DERIVED` |
 
@@ -153,19 +163,19 @@ That is why both the flush 6-barrel cold header (`OD 30.5 mm`) and the `137.0 mm
 
 Dependent figures that use the locked `30.5 mm` open-field crown stay as printed: cold-header flushness (`Z = 0` to `30.5 mm`), and the `137.0 mm` collector protrusion (`167.5 − 30.5 = 137.0 mm`, `DERIVED`). The `20.5 mm` figure is the crown after the `10.0 mm` step-down under the collector, not a replacement for the open-field crown.
 
-### 1A.3 Current Ship Station V3 figures (S39-aligned, chronological, earliest first)
+### 1A.3 Current Ship V3 figures (S39-aligned, chronological, earliest first)
 
 Embedded in Rev 1.8. None is locked in Rev 1.8. All three carry "CONCEPT — not SpaceX hardware" and no personal name (viewed 26 Dec 2026). The updated leeward hero labels the docking hardware **female sockets** ("4 passive female sockets", "FORWARD FEMALE SOCKETS", "AFT FEMALE SOCKETS") (S10).
 
-![Figure 1 — Ship Station: Starship V3 leeward (180°) hero, S39 nose cap and direct barrel vent tips (25 Dec 2026, 5:24 PM AEDT)](renders/01_ship_station_v3_leeward_hero_s39_2560x1440.png)
+![Figure 1 — Ship: Starship V3 leeward (180°) hero, S39 nose cap and direct barrel vent tips (25 Dec 2026, 5:24 PM AEDT)](renders/01_ship_v3_leeward_hero_s39_2560x1440.png)
 
 *Figure 1. Leeward hero, regenerated 25 Dec 2026, 5:24 PM AEDT with the S39 full-wrap nose cap and 8 shoulder stations, each with 8 direct perforated round OD 145 mm barrel tips (`DERIVED` count: 8 × 8 = 64 tips ship-wide). Not locked: the 2:05 PM AEDT lock referred to the earlier image at this file name (S9).*
 
-![Figure 2 — Ship Station: Starship V3 windward orbital view, S39 nose cap (25 Dec 2026, 5:24 PM AEDT)](renders/02_ship_station_v3_windward_orbit_x_s39_2560x1440.png)
+![Figure 2 — Ship: Starship V3 windward orbital view, S39 nose cap (25 Dec 2026, 5:24 PM AEDT)](renders/02_ship_v3_windward_orbit_x_s39_2560x1440.png)
 
 *Figure 2. Windward orbital view: 4 active-cooled belly zones, bare `316H` tubes and `5°` flush ramps; S39 nose cap.*
 
-![Figure 3 — Ship Station: Starship V3 leeward orbital view, S39 nose cap (25 Dec 2026, 5:27 PM AEDT)](renders/03_ship_station_v3_leeward_orbit_x_s39_2560x1440.png)
+![Figure 3 — Ship: Starship V3 leeward orbital view, S39 nose cap (25 Dec 2026, 5:27 PM AEDT)](renders/03_ship_v3_leeward_orbit_x_s39_2560x1440.png)
 
 *Figure 3. Leeward orbital view: shoulder exhaust and the S39 full-wrap nose cap. Its subtitle says "8 leeward shoulder end vents", meaning the 8 vent stations.*
 
@@ -382,7 +392,7 @@ The passive cold inlet orifices still set and balance tube flow inside each zone
 
 ### 10.1 Hull-Skin Temperature vs 425 °C Design Gate & 10.5 mm Board Baseline
 
-**Rev 1.7 status:** `10.5 mm` microporous refractory board (1200 °C grade) kept (working baseline input, not a derived result).
+**Rev 1.7 status:** `10.5 mm` microporous refractory board (1200 °C grade) kept (working baseline input, not a derived result). **Rev 1.9 status:** thickness stays `10.5 mm`; the board is specified as the rigid `100%` inorganic nano-microporous refractory board (`1200 °C` grade), retained by CD stud-welded pins with ceramic caps (Section 10.1A). The Rev 1.7 / Rev 1.8 results in this section were computed on the earlier microporous-board property set (`k = 0.044 W/m·K` at `800 °C`, `400 kg/m³`, `1,050 J/kg·K`).
 
 From `Ship_Station_LN2_Hull_Skin_425C_Check_Rev1.0_24Dec2026.md`. Governing basis: dry adiabatic 3.97 mm 304L hull, oxidized panel back ε 0.85, hull ε 0.30; hot-table flux. These are inputs of that check, not results derived in this section.
 
@@ -390,13 +400,83 @@ From `Ship_Station_LN2_Hull_Skin_425C_Check_Rev1.0_24Dec2026.md`. Governing basi
 |---|---|---|---|
 | **Bare gap, no board** | **FAIL** | **FAIL** | **565–847 °C** across the bare-gap cases `DERIVED` |
 | 10 mm board | **FAIL** if a zone gets no LN₂ at 1.33×; otherwise `UNKNOWN` | **PASS** | Post foot **431.8 °C** if a zone gets no LN₂ at 1.33× (6.8 K over 425) |
-| **10.5 mm microporous refractory board (1200 °C grade), post bolted straight to hull, no zirconia foot pad** | **PASS** | **PASS** | Fully uncooled 1.33× zone post foot **423.3 °C** (425 °C check) / **423.4 °C** (timing recheck), 1.6–1.7 K under 425 °C `DERIVED` |
+| **10.5 mm board (Rev 1.8: microporous refractory board, 1200 °C grade; Rev 1.9: rigid 100% inorganic nano-microporous refractory board, 1200 °C grade), post bolted straight to hull, no zirconia foot pad** | **PASS** | **PASS** | Fully uncooled 1.33× zone post foot **423.3 °C** (425 °C check) / **423.4 °C** (timing recheck), 1.6–1.7 K under 425 °C `DERIVED` |
 
 - **Working baseline (24 Dec 2026):** **10.5 mm microporous refractory board (1200 °C grade)** under the **31.2 mm oxide-CMC stepped post bolted straight to the 3.97 mm 304L hull**, with **no zirconia foot pad**. The post passes through a cut-out in the board onto the hull; it is not mounted on top of the board, because the board cannot take clamping or aero loads. The `10.5 mm` board and `31.2 mm` post are working-baseline inputs, not derived results.
+- **Rev 1.9 status:** the `10.5 mm` thickness and the post-through-cut-out arrangement above are the 24 Dec 2026 record. In Rev 1.9 the board is the rigid `100%` inorganic nano-microporous refractory board (`1200 °C` grade), and board retention by robotic CD stud-welded pins with ceramic caps is added (Section 10.1A). Not locked.
 - The post foot under the board cut-out is the hot spot, not the acreage (acreage max 238.4 °C in the timing recheck, `DERIVED`).
 - For reference, a 10 mm zirconia (8YSZ) pad + 2 mm doubler under the post lowers the post-foot peak by 72–87 K (`DERIVED`); it is not part of the working baseline.
 - **Through-bolt thermal-short caution:** a metal bolt running from the hot panel side to the hull is a thermal short, conducting heat about 8–10× faster than zirconia (stated 24 Dec 2026; not modelled in the 425 °C check). Inside-hull bolts must stay on the cold side or be thermally isolated (e.g. ceramic sleeve and washer). Bolt heat leak at the 31.2 mm post: **`UNKNOWN`**.
 - Board cut-out size at the Ø36 base, and real emissivities of the tube underside and hull: **`UNKNOWN`**.
+
+### 10.1A Rev 1.9: rigid 100% inorganic nano-microporous board and CD-pin retention (not locked)
+
+**Material (generic description and datasheet values only).** `10.5 mm` rigid `100%` inorganic nano-microporous refractory board, `1200 °C` classification grade, zero organic binder.
+
+| Property | Datasheet / derived value | Label |
+|---|---|---|
+| Thickness | `10.5 mm` (unchanged from Rev 1.8) | Rev 1.9 baseline |
+| Binder | `100%` inorganic, zero organic binder | `PUBLISHED` (datasheet) |
+| Density | `350–500 kg/m³`; nominal `400 kg/m³` used for mass, matching Rev 1.8 | `PUBLISHED` range; nominal as Rev 1.8 |
+| Areal mass at `10.5 mm` | `3.675 kg/m²` (`350 kg/m³`) / **`4.20 kg/m²`** (`400 kg/m³`) / `5.25 kg/m²` (`500 kg/m³`) | `DERIVED` |
+| Specific heat | `1.07 kJ/kg·K` at `800 °C` | `PUBLISHED` (datasheet) |
+| Rupture strength | `≥0.50 MPa` (`500 kPa`) — rigid, does not squash like soft felt | `PUBLISHED` (datasheet, flexural modulus of rupture) |
+| Thermal conductivity `k` | `0.025 W/m·K` @ `200 °C`; `0.031` @ `400 °C`; `0.037` @ `600 °C`; `0.042` @ `800 °C` | `PUBLISHED` (datasheet) |
+| Through-thickness resistance at `800 °C` | `R = 0.0105 / 0.042 = 0.250 m²·K/W`, against `0.0105 / 0.044 = 0.239 m²·K/W` for the Rev 1.8 model | `DERIVED` |
+| Permanent linear shrinkage (24 h) | `≤0.1%` @ `800 °C` and `1,000 °C`; `≤0.8%` @ `1,100 °C` | `PUBLISHED` (datasheet) |
+| Facing | High-silica / quartz woven cloth facing specified; **not** E-glass, which softens at `700–840 °C` | Specification note |
+| Moisture | Hydrophobic grade or inorganic moisture barrier specified against rain and cryogenic frost | Specification note; coupon check open |
+
+**Board mass (Python-checked).** Board area basis: `516.6 m²` (the `1,148 × 0.45 m²` panel area used for the board mass in the Tile 21 full mass roll-up; Rev 1.8 lists this panel area). Rev 1.8 also states the `519.7 m²` V4 windward area; both are shown. Rev 1.8 does not print a board mass itself; the recorded board mass is `2,159.6 kg` net of `2,366` Ø36 mm post cut-outs (`2,169.7 kg` gross) on `516.6 m²`.
+
+| Case | Areal mass | `516.6 m²` gross / net of cut-outs | `519.7 m²` gross / net of cut-outs | Delta vs Rev 1.8 nominal (net, `516.6 m²`) |
+|---|---|---|---|---|
+| Rev 1.8 `10.5 mm` board, `400 kg/m³` | `4.20 kg/m²` | `2,169.7` / `2,159.6 kg` | `2,182.7` / `2,172.6 kg` | — |
+| Rev 1.9, `350 kg/m³` | `3.675 kg/m²` | `1,898.5` / `1,889.7 kg` | `1,909.9` / `1,901.0 kg` | `−270.0 kg` |
+| **Rev 1.9, nominal `400 kg/m³`** | **`4.20 kg/m²`** | **`2,169.7` / `2,159.6 kg`** | **`2,182.7` / `2,172.6 kg`** | **`0.0 kg`** |
+| Rev 1.9, `500 kg/m³` | `5.25 kg/m²` | `2,712.2` / `2,699.5 kg` | `2,728.4` / `2,715.8 kg` | `+539.9 kg` |
+
+The arithmetic midpoint of `350–500 kg/m³` is `425 kg/m³` (`4.463 kg/m²`, `2,305.3 kg` gross on `516.6 m²`, `+135.6 kg` gross). `400 kg/m³` is kept as the nominal because it is the Rev 1.8 value, not because it is the midpoint of the range.
+
+**Total dry mass and system mass.** Rev 1.8 states one known dry figure: `20,879.6 kg` (`20.88 t`) for the 4-zone close-packed baseline before retention rails and brackets, wet `49.02 t` (`DERIVED`), on the Rev 1.7 Split B1 tank dry mass `8,869.6 kg`. With the locked Rev 1.8 tank dry-mass increase `+374.4 kg`, that known dry figure is `21,254.0 kg` (`DERIVED`). At the nominal `400 kg/m³` the board change is `0.0 kg`, so both stay unchanged. Across the density range the known dry figure moves to `20,609.6–21,419.5 kg` before the tank increase, and `20,984.0–21,793.9 kg` after it (`DERIVED`). CD pins and ceramic caps are not included (`UNKNOWN`). The aero manifold / ramp package net `+2,789.5 kg` is unchanged.
+
+**Acreage thermal screening (1-D transient, Python).** The Rev 1.8 timing-recheck acreage model was re-run unchanged except for board conductivity (datasheet table above), specific heat (`1,070 J/kg·K`) and density. Same governing case as the Rev 1.8 `238.4 °C` acreage figure (1.33×, hot-outlet windward 180° wall, record window 4.27–9.90 min).
+
+| Board | Governing acreage peak | Maximum acreage over all timing cases (1.33× fully uncooled) |
+|---|---|---|
+| Rev 1.8 `10.5 mm` model (reproduced) | `238.4 °C` | `255.7 °C` |
+| Rev 1.9 `10.5 mm` nano-microporous, `350 kg/m³` | `232.8 °C` | `249.3 °C` |
+| **Rev 1.9 `10.5 mm` nano-microporous, `400 kg/m³`** | **`231.2 °C`** | **`247.5 °C`** |
+| Rev 1.9 `10.5 mm` nano-microporous, `500 kg/m³` | `228.2 °C` | `244.0 °C` |
+
+All acreage values are `DERIVED` and well under the `425 °C` design gate. At the nominal `400 kg/m³`, the Rev 1.9 governing acreage peak `231.2 °C` is `7.2 °C` cooler than the Rev 1.8 `238.4 °C` (`238.4 − 231.2 = 7.2`, `DERIVED`).
+
+**Dropped candidate, for the record: `25 mm` rigid silica-alumina-zirconia ceramic-fibre board** (`300 kg/m³`; `k = 0.15 W/m·K` @ `800 °C`, `0.20` @ `1,000 °C`, `0.27` @ `1,200 °C`; loss on ignition `<7.0%`, organic binder present). The same 1-D acreage model, with `k` held at `0.15` below `800 °C` (`ASSUMED`, datasheet gives no lower value) and `cp = 1,050 J/kg·K` (`ASSUMED`), gives governing acreage peaks of `296.6 °C` at `25 mm`, `270.7 °C` at `30 mm` and `235.1 °C` at `40 mm` (`DERIVED`). An earlier 26 Dec 2026 screening quoted `~235 °C` at `25 mm` and `~176 °C` at `30 mm`; those two figures are **not reproduced** by this re-run. `25 mm` also exceeds the `~20.5 mm` height from the hull to the tube underside in the locked crown stack. Not the Rev 1.9 baseline.
+
+**Retention of the rigid board on the `3.97 mm` `304L` hull (Rev 1.9).** Robotic capacitor-discharge (CD) stud-welded pins on the hull, reusing the same pin-welding principle SpaceX uses for the Starship hex tiles, each `Ø3.5–4.0 mm` `316L` pin (`ASSUMED` screening basis; exact SpaceX tile-pin alloy and diameter `UNKNOWN`) topped with a wide `Ø20–25 mm` low-conductivity ceramic retaining washer cap (zirconia `~2 W/m·K` or mullite `~3–4 W/m·K`, not dense alumina) that holds the rigid board without crushing it. Rev 1.9 rules:
+1. Total pin + cap height `≤15–16 mm`, so the capped pin clears the nitrogen tubes across the `~20.5 mm` height to the tube underside, with zero tube contact. (`10.5 mm` board + `4–5 mm` cap = `14.5–15.5 mm`, `DERIVED`.)
+2. Metal stud recessed `≥3–4 mm` below the hot face under the ceramic cap. Allen's steady-state screening gives a local weld-foot peak of `301–370 °C` against the `425 °C` gate (`55–124 K` margin), and about `6–7×` bearing margin at `5g` (Python check: `7.0×` at `400 kg/m³`, `5.6×` at `500 kg/m³`, using the `0.50 MPa` flexural rupture strength as a bearing proxy). Not re-modelled in Rev 1.9.
+3. Keep CD pins `≥50–75 mm` clear of all `2,366` CMC pipe-post feet, and allow radial thermal-expansion clearance in the ceramic cap.
+
+The `2,366` CMC posts still carry the tube retention (T-slot bars). Whether the posts also retain the board locally, as in the Rev 1.8 cut-out arrangement, alongside the CD pins: `UNKNOWN`, to be confirmed.
+
+**Open before lock:**
+- 3-D post-foot hot-spot re-verification on the nano-microporous property set (Rev 1.8 post foot `423.4 °C`, `1.6 K` under `425 °C`, on the earlier property set).
+- CD-pin weld-foot thermal check and pin pull-through, through-thickness bearing and launch/landing acoustic vibration coupon tests (`≥0.50 MPa` is flexural rupture strength; bearing and pull-through strength `UNKNOWN`).
+- High-silica / quartz cloth facing and hydrophobic / inorganic moisture barrier coupon check.
+- Pin count and pin + cap mass `UNKNOWN`. Pin diameter screening basis `Ø3.5–4.0 mm` `316L` (`ASSUMED`); cap `Ø20–25 mm`; exact SpaceX tile-pin alloy and diameter `UNKNOWN`.
+- Ramp cladding temperatures if the ramp board is changed to the same nano-microporous grade: not re-run.
+
+**Rev 1.9 figures (chronological, earliest first).** The two Rev 1.9 Blender schematics below were signed off by Craig Hoenderop on 26 Dec 2026. Ship Station visuals only. The historical GitHub render `02_ship_station_tile21_collector_cad_p2.png` (24 Dec 2026) is in git history; the brand-cleaned Rev 1.9 collector CAD is a new file.
+
+![Figure 4 — Ship Rev 1.9 Tile 21 collector CAD, pass 2, brand-cleaned: double-fed round pipe collector and shoulder slots, with the Rev 1.9 rigid nano-microporous board and recessed CD stud-welded pins (26 Dec 2026, 2:17 PM AEDT)](renders/29_ship_rev19_collector_cad_p2.png)
+
+*Figure 4. Rev 1.9 Tile 21 collector CAD, pass 2 (render index row 29). Brand-cleaned update of the 24 Dec 2026 collector cutaway: `10.5 mm` rigid `100%` inorganic nano-microporous board (`1200 °C` grade, silica-cloth faced) and `31.2 mm` oxide-oxide CMC posts, with recessed CD stud-welded pins and wide `Ø25 mm` low-conductivity zirconia/mullite ceramic retaining washer caps in the open board acreage, `≥50–75 mm` clear of the CMC posts. Signed off by Craig Hoenderop, 26 Dec 2026.*
+
+![Figure 5 — Ship Rev 1.9 windward stack and board-pin cross-section: nitrogen tubes, `10.5 mm` rigid `100%` inorganic nano-microporous board, recessed CD stud-welded pin with ceramic cap, `3.97 mm` `304L` hull (26 Dec 2026, 2:17 PM AEDT)](renders/30_ship_rev19_windward_stack_cross_section.png)
+
+*Figure 5. Rev 1.9 windward stack and board-pin cross-section (render index row 30), true-scale orthographic section cut through the pin axis, hull outward: `3.97 mm` `304L` hull (`PUBLISHED`), `10.5 mm` rigid `100%` inorganic nano-microporous board (`1200 °C` grade, woven high-silica cloth facing), recessed `Ø3.5–4.0 mm` stainless CD stud-welded pin (`ASSUMED`) with wide `Ø25 mm` low-conductivity zirconia/mullite ceramic retaining washer cap (`ASSUMED`; total height `≤15–16 mm` from the hull, `DERIVED`), `≈5 mm` air clearance (`DERIVED`) to the `Ø10.0 mm` `316H` nitrogen cooling tubes across the `20.5 mm` open-field height (`DERIVED`; `~21 mm` nominal install gap), crown `30.5 mm` (`DERIVED`), and the `Ø36 mm` oxide-oxide CMC pipe-support post (`31.2 mm` height) with the `≥50–75 mm` pin-to-post keep-out (drawn `60 mm`, `ASSUMED` placement). Signed off by Craig Hoenderop, 26 Dec 2026.*
+
 
 ### 10.2 30-Second Timing Margin & Shutoff-Window Recheck
 
@@ -515,7 +595,7 @@ This concept evolves from the Sodium Chill Hull studies [1]–[6] (`Craignut/sta
 
 ---
 
-## 16. Ship Station: Rev 1.7 Working Baseline, Tile 21 (25 Dec 2026, not locked; Rev 1.8 corrections marked)
+## 16. Ship: Rev 1.7 Working Baseline, Tile 21 (25 Dec 2026, not locked; Rev 1.8 corrections marked)
 
 Sources (internal working records, 25 Dec 2026): Tile 21 bare-tube refractory trade record (Section 15); ramp stack-up check; header and collector detail sizing summary; vent screen specification; ceramic vent study summary; LN₂ tank sizing 10 bar addendum Rev 1.1; Tile 21 two-stage valve control record. Values are 1.0× / 1.33× hot-table cases unless stated. Working baseline confirmed by Craig Hoenderop on 25 Dec 2026 (12:33 PM AEDT); not locked for publication. Values in the Section 16 tables carry their own labels.
 
@@ -547,7 +627,7 @@ Bare-tube ±20% flux maldistribution without orifices is 61.5–66.3%: `FAIL` th
 | Peak tube wall (hot-half) | `625.3 / 628.0 °C` vs 870 °C cap | `PASS` `DERIVED` |
 | Pool-boiling CHF ratio | 0.383 / 0.482 | `PASS` pool CHF; forced-flow dryout `UNKNOWN` |
 | Tube hoop stress at `10.0 bar` | 6.14 MPa (0.7 mm wall) | `DERIVED` |
-| Insulation under tubes | `10.5 mm` microporous refractory board (1200 °C grade) | Working baseline |
+| Insulation under tubes | `10.5 mm` rigid `100%` inorganic nano-microporous refractory board (`1200 °C` grade), `400 kg/m³` nominal (`4.20 kg/m²`) | Rev 1.9 (not locked) |
 | Corrugated sheet | Removed: `3,830 kg` (`3,829.2 kg`) | `DERIVED` |
 | Tube-to-header joint | Pulsed orbital TIG seal weld onto a machined `0.8 mm` trepanned lip on the `2.0 mm` wall headers; staggered 2-row or 3-row entries | Working baseline |
 | Axial expansion | Tubes anchored at the cold inlet header; floating aft collector slides to take `~31 mm` operating growth (−27.8 mm cryo; +149.9 mm worst-case uniform bake) | `DERIVED` |
@@ -602,7 +682,7 @@ Open retention sizing: T-lug / saddle-pad / T-slot dimensions, tolerance stack-u
 | Slide | `215 mm` on twin axial tracks; internal zone boundary (collector + slide + next header) `1.52 m` (17% of `9.19 m` zone) | `DERIVED` |
 | Extra collector pressure drop | `+0.275 bar` at 1.33× (`+0.207 bar` at 1.0×) | `DERIVED` |
 | Ramps | `5°` flush ramps fore and aft, **`1.566 m` run each** (`1.572 m` slant; two ramps `3.132 m` axial span); `1.537 m` at the tightest bracket floor. Superseded 1D run: `1.19 m` (`1.186 m`). Local heating `1.047×` laminar / `1.075×` turbulent was derived on the 1D ramp; recheck on the `1.566 m` ramp `UNKNOWN` | `DERIVED`, 3D CAD; locked 1:24 PM AEDT |
-| Ramp cladding | Passive `10.5 mm` microporous refractory board (1200 °C grade); surface `999 °C` turbulent / `991 °C` laminar; `316H` backing peak `283 °C` | `PASS` thermally; skin and lap details `UNKNOWN` |
+| Ramp cladding | Passive `10.5 mm` rigid `100%` inorganic nano-microporous refractory board (`1200 °C` grade) (Rev 1.9; ramp surface and backing temperatures below are the Rev 1.8 results on the earlier board property set, not re-run); surface `999 °C` turbulent / `991 °C` laminar; `316H` backing peak `283 °C` | `PASS` thermally; skin and lap details `UNKNOWN` |
 | Ramp cladding mass, 8 ramps | **`3,801 kg`** (`10.5 mm` board; `+921 kg` over the 1D `2,880 kg`); `4,477 kg` with `20 mm` board. Area `177.8 m²` (8 ramps, slant) | `DERIVED`, 3D CAD |
 
 ### 16.6 Collector sliding tracks and shoulder end manifolds
@@ -690,14 +770,14 @@ Vent screen mass, noted separately and not included above (**superseded 2:23 PM 
 
 ---
 
-### 16.10 Ship Station V3 leeward face: S1 schematic and S39 renders (25 Dec 2026; Rev 1.8 update)
+### 16.10 Ship V3 leeward face: S1 schematic and S39 renders (25 Dec 2026; Rev 1.8 update)
 
 | Order | File time (AEDT) | Visual | File | What it shows | Rev 1.8 status |
 |---|---|---|---|---|---|
-| 1 | 25 Dec 2026 1:47 PM | Ship Station S1: V3 leeward 180° port alignment | `01_ship_station_s1_v3_leeward_port_alignment.png` | No outer side chines; twin centre downrunners `167° / 193°` (drawn 2.4–35 m); split LCH4 / LOX QD plate at `180°`, `z 2.6–3.5 m`, main connectors `~3.0 m` (left-vs-right LCH4 / LOX assignment `UNKNOWN`); 4 locating points: forward `140° / 220°` (`z 34.5 m`), aft `156° / 204°` (`z 2.55 m`); docking housings point straight out parallel to `180°` | Not embedded: prints a personal name in the footer and has no CONCEPT line (S11). Docking points to be labelled female sockets (S10) |
-| 2 | 25 Dec 2026 5:24 PM | Ship Station — Starship V3 Leeward (180°) hero, S39 nose cap | `renders/01_ship_station_v3_leeward_hero_s39_2560x1440.png` (Figure 1, Section 1A.3) | Twin `167° / 193°` half-round leeward centre raceways, zero outer side chines, `180°` split LCH4/LOX aft QD plate (with aft zoom inset), 4 parallel-to-`180°` docking housings (labelled "female sockets" on the updated image), 8 shoulder stations, each with 8 direct perforated round OD 145 mm barrel tips (`DERIVED` count); S39 full-wrap tiled nose cap; footer `CONCEPT — not SpaceX hardware • 25 Dec 2026` | Embedded in Rev 1.8. The 2:05 PM AEDT lock applied to the earlier image saved at 2:03 PM under the same file name; that file was later regenerated with the barrel tips (archived pre-barrel-tip copy saved 4:42 PM) and again at 5:24 PM (S39 cap). Re-lock needed (S9) |
-| 3 | 25 Dec 2026 5:24 PM | Ship Station — Starship V3 windward orbital view, S39 nose cap | `renders/02_ship_station_v3_windward_orbit_x_s39_2560x1440.png` (Figure 2, Section 1A.3) | 4 active-cooled belly zones, bare `316H` tubes and `5°` flush ramps; shoulder exhaust | Embedded in Rev 1.8 |
-| 4 | 25 Dec 2026 5:27 PM | Ship Station — Starship V3 leeward orbital view, S39 nose cap | `renders/03_ship_station_v3_leeward_orbit_x_s39_2560x1440.png` (Figure 3, Section 1A.3) | Leeward shoulder exhaust; S39 full-wrap tiled nose cap | Embedded in Rev 1.8 |
+| 1 | 25 Dec 2026 1:47 PM | Ship S1: V3 leeward 180° port alignment | `01_ship_station_s1_v3_leeward_port_alignment.png` | No outer side chines; twin centre downrunners `167° / 193°` (drawn 2.4–35 m); split LCH4 / LOX QD plate at `180°`, `z 2.6–3.5 m`, main connectors `~3.0 m` (left-vs-right LCH4 / LOX assignment `UNKNOWN`); 4 locating points: forward `140° / 220°` (`z 34.5 m`), aft `156° / 204°` (`z 2.55 m`); docking housings point straight out parallel to `180°` | Not embedded: prints a personal name in the footer and has no CONCEPT line (S11). Docking points to be labelled female sockets (S10) |
+| 2 | 25 Dec 2026 5:24 PM | Ship — Starship V3 Leeward (180°) hero, S39 nose cap | `renders/01_ship_v3_leeward_hero_s39_2560x1440.png` (Figure 1, Section 1A.3) | Twin `167° / 193°` half-round leeward centre raceways, zero outer side chines, `180°` split LCH4/LOX aft QD plate (with aft zoom inset), 4 parallel-to-`180°` docking housings (labelled "female sockets" on the updated image), 8 shoulder stations, each with 8 direct perforated round OD 145 mm barrel tips (`DERIVED` count); S39 full-wrap tiled nose cap; footer `CONCEPT — not SpaceX hardware • 25 Dec 2026` | Embedded in Rev 1.8. The 2:05 PM AEDT lock applied to the earlier image saved at 2:03 PM under the same file name; that file was later regenerated with the barrel tips (archived pre-barrel-tip copy saved 4:42 PM) and again at 5:24 PM (S39 cap). Re-lock needed (S9) |
+| 3 | 25 Dec 2026 5:24 PM | Ship — Starship V3 windward orbital view, S39 nose cap | `renders/02_ship_v3_windward_orbit_x_s39_2560x1440.png` (Figure 2, Section 1A.3) | 4 active-cooled belly zones, bare `316H` tubes and `5°` flush ramps; shoulder exhaust | Embedded in Rev 1.8 |
+| 4 | 25 Dec 2026 5:27 PM | Ship — Starship V3 leeward orbital view, S39 nose cap | `renders/03_ship_v3_leeward_orbit_x_s39_2560x1440.png` (Figure 3, Section 1A.3) | Leeward shoulder exhaust; S39 full-wrap tiled nose cap | Embedded in Rev 1.8 |
 
 Ship Station visuals only. The outer side chines at `75° / 255°` belong to Booster Station, not Ship Station. The four Ship docking points are **female sockets** (S10); the updated hero prints "female sockets".
 
@@ -725,7 +805,7 @@ Why the leeward shoulder looks confusing on the ship render: from the leeward si
 
 | Item | Value | Label |
 |---|---|---|
-| Tube path | All `1,346` bare `Ø10.0 mm` cooling tubes pass **directly underneath** the 8 `OD 145 / ID 141 × 2.0 mm` `316H` barrels, on top of the `10.5 mm` microporous refractory board | `PASS` `DERIVED` |
+| Tube path | All `1,346` bare `Ø10.0 mm` cooling tubes pass **directly underneath** the 8 `OD 145 / ID 141 × 2.0 mm` `316H` barrels, on top of the `10.5 mm` rigid `100%` inorganic nano-microporous refractory board (`1200 °C` grade, Rev 1.9) | `PASS` `DERIVED` |
 | Tube height | Under the collector, tubes at `z = 10.5–20.5 mm`, giving **`2.0 mm` clearance** under the barrel bottom `Z_BOT = 22.5 mm`. **Rev 1.8 (S4, locked baseline):** this `20.5 mm` crown is the position after the tubes jog down **`10.0 mm`** off the T-slot bars onto the bare `10.5 mm` board. The open bare-tube field crown is `30.5 mm` (`10.5 mm` board + `10.0 mm` T-slot bar + `10.0 mm` tube, centreline `25.5 mm`) (`DERIVED`, Section 1A.2) | `DERIVED` |
 | Tie-in | **Every 8th tube** was drawn as a simple `90°` upward stub bend (`R = 25 mm`) into a **bottom-side collared TIG port** on its assigned barrel (#1 through #8). **Rev 1.8:** at the stepped-down centreline `z_c = 15.5 mm`, only `7.0 mm` of rise is available (`22.5 − 15.5 mm`), and an `R = 25 mm` bend reaches the barrel bottom at `43.9°` (`DERIVED`). The Rev 1.7 `PASS` stays withdrawn. A full `90°` bottom-dead-centre bend would force `+18.0 mm` barrel lift, to `Z_BOT = 40.5 mm`, protrusion `155.0 mm`, `+0.206 m` ramp run each (`DERIVED`). **Locked Rev 1.8 baseline:** enter the lower-front quadrant at `φ = 25°` forward of bottom dead centre (`z_surf = 29.3 mm`, `dz = 13.8 mm`) with a `63°` (`63.4°`) `R = 25 mm` bend, within `1.6°` of normal, zero barrel lift, protrusion stays `137.0 mm`, `0 kg` ramp penalty (`DERIVED`, Section 1A.2) | `90°` bottom entry `FAIL` as drawn; locked `φ = 25°` entry |
 | Tubes per barrel | **`168` tubes per barrel** at **`84.0 mm`** centre-to-centre pitch (`8 × 10.5 mm`), giving **`74.0 mm` clear TIG torch access** between every stub | `DERIVED` |
@@ -850,7 +930,7 @@ Mode A: the tube floats uncooled in the flow window, held at the hot-outlet wall
 
 ---
 
-## 17. Ship Station: open engineering audit items (`UNKNOWN`)
+## 17. Ship: open engineering audit items (`UNKNOWN`)
 
 1. 6-barrel `OD 30.5 mm` flush cold header: flow area, axial width, hoop stress and bare-barrel mass now computed (Section 16.4). Still `UNKNOWN`: jumper ferrule / boss exact mass; cold end-manifold resized mass for 6 barrels; `BNi` vacuum-braze cryogenic `77 K` fatigue qualification on `316H`; exact circumferential sliding-clip pitch. Bare-tube crown used in the 3D CAD stack-up: `30.5 mm`. *Rev 1.8 (S4):* `30.5 mm` is the open-field crown. Under the collector the tubes step down `10.0 mm` to a `20.5 mm` crown (`DERIVED`, Section 1A.2), locked Rev 1.8 baseline.
 2. Ramp-toe sliding lap over the `215 mm` stroke; ramp outer-skin erosion and attachment. (`UNKNOWN`, open item)
@@ -873,40 +953,44 @@ Mode A: the tube floats uncooled in the flow window, held at the hot-outlet wall
 
 ---
 
-## 18. Ship Station: render index (chronological, earliest first; Ship Station visuals only)
+- **Rev 1.9 (open engineering items):** nano-microporous board post-foot recheck, CD-pin weld-foot check, pin pull-through / bearing / acoustic coupon tests, facing and moisture-barrier check, pin and cap mass (`UNKNOWN`). See Section 10.1A.
+
+## 18. Ship: render index (chronological, earliest first; Ship visuals only)
 
 Times are AEDT. Rev 1.8 lists files by name only; private box paths are removed. No Booster Station visual is listed. "Not embedded" means the image is kept as a record but is not placed in this paper.
 
 | # | Date / time (AEDT) | Visual | File | Status against the Rev 1.8 baseline |
 |---|---|---|---|---|
-| 1 | 16 Dec 2026 | Ship Station active cooling X cutaway, Rev 6 3D CAD (Figure 1 of Rev 1.6) | `ship_station_active_cooling_x_r6_2160x2700.png` | Historical; predates corrugated-sheet removal; not embedded |
+| 1 | 16 Dec 2026 | Ship active cooling X cutaway, Rev 6 3D CAD (Figure 1 of Rev 1.6) | `ship_station_active_cooling_x_r6_2160x2700.png` | Historical; predates corrugated-sheet removal; not embedded |
 | 2 | 21 Dec 2026 | Corrugated sectional panel and stepped post sketches | sketches | Historical |
-| 3 | 24 Dec 2026 1:25 PM | Ship Station Rev 1.3 overview, pass 1 | `ship_station_rev13_p1_2560x1440.png` | Historical |
-| 4 | 24 Dec 2026 1:28 PM | Ship Station Tile 21 collector CAD, pass 1 | `ship_station_tile21_collector_cad.png` | Historical |
-| 5 | 24 Dec 2026 1:43 PM | Ship Station Rev 1.3 overview, pass 2 | `ship_station_rev13_p2_2560x1440.png` | Historical |
-| 6 | 24 Dec 2026 2:18 PM | Ship Station Rev 1.3 overview, pass 3 | `ship_station_rev13_p3_2560x1440.png` | Historical |
-| 7 | 24 Dec 2026 3:13 PM | Ship Station Rev 1.3 overview cutaway, pass 4 (GitHub render 01) | `ship_station_rev13_p4_2560x1440.png` | Historical; live GitHub render prints a personal name |
-| 8 | 24 Dec 2026 3:23 PM | Ship Station Tile 21 collector and shoulder duct cutaway, pass 2 (GitHub render 02) | `ship_station_tile21_collector_cad_p2.png` | Superseded geometry; live render prints trade names and a personal name, no CONCEPT line |
-| 9 | 24 Dec 2026 4:39 PM | Ship Station Tile 21 warmed N₂ gas exit path (GitHub render 03) | `ship_station_tile21_gas_exit_cad.png` | Superseded geometry; live render prints a personal name, no CONCEPT line |
-| 10 | 24 Dec 2026 4:44 PM | Ship Station Tile 21 welded cold inlet chokes (GitHub render 04) | `ship_station_tile21_chokes_cad.png` | Choke concept kept; live render prints a personal name |
-| 11 | 25 Dec 2026 9:54–9:55 AM | Ship Station Tile 21 sliding bracket 3D and schematic | bracket set | Single-rail bracket; superseded by twin tracks |
-| 12 | 25 Dec 2026 9:58–10:02 AM | Ship Station Tile 21 comb rail close-up, zone view, schematic | comb-rail set | Scalloped comb rail; superseded by flat-top T-slot bar |
-| 13 | 25 Dec 2026 10:23–10:28 AM | Ship Station Tile 21 rear lug close-up and cutaway | rear-lug set | Rear sliding lug concept kept |
-| 14 | 25 Dec 2026 10:48 AM | Ship Station Tile 21 segmented T-slot close-up | `03_ship_station_tile21_segmented_tslot_closeup.png` | Segmented T-slot kept |
-| 15 | 25 Dec 2026 10:48 AM | Ship Station Tile 21 collector vent close-up and schematic | `01_ship_station_tile21_collector_vent_closeup.png`, `02_…schematic.png` | Single round collector; superseded geometry |
-| 16 | 25 Dec 2026 11:07–11:18 AM | Ship Station Tile 21 tube 45° vents close-up and schematic | `03_ship_station_tile21_tube_45deg_vents_closeup.png`, `04_…schematic.png` | Discarded tube-side jet trade; paper record only |
-| 17 | 25 Dec 2026 1:04 PM | Ship Station Tile 21 assembly 3D cutaway, multi-barrel collector, standoffs and shoulder vent | `01_ship_station_tile21_collector_standoff_vent_3d.png` | Finished. Not embedded: prints a personal name, no CONCEPT line; shows the 4-barrel `OD 36.5 mm` header and `ID 400 mm` shoulder screen, both superseded (historical dimensions) |
-| 18 | 25 Dec 2026 1:04 PM | Ship Station Tile 21 assembly schematic, multi-barrel collector, standoffs and shoulder vent | `02_ship_station_tile21_collector_standoff_vent_schematic.png` | Finished. Not embedded: prints a personal name; superseded header and screen |
-| 19 | 25 Dec 2026 1:24 PM | Ship Station Tile 21 assembly schematic v2 | `02_ship_station_tile21_collector_standoff_vent_schematic_v2.png` | Finished. Not embedded: prints a personal name; shows the 4-barrel header |
-| 20 | 25 Dec 2026 1:47 PM | Ship Station S1: V3 leeward 180° port alignment | `01_ship_station_s1_v3_leeward_port_alignment.png` | Current geometry. Not embedded: prints a personal name, no CONCEPT line (S11) |
-| 21 | 25 Dec 2026 2:03 PM | Ship Station V3 leeward hero, first issue (locked 2:05 PM) | archived copy of `ship_station_v3_leeward_rev17_2560x1440.png` | Superseded by rows 26–28; the 2:05 PM lock no longer points to the current image (S9) |
-| 22 | 25 Dec 2026 2:12 PM | Ship Station Tile 21 unobstructed plan view, 6-barrel flush header, and Detail A close-up | `03_ship_station_tile21_plan_view_no_ramps_6barrel_flush.png`, `03_ship_station_tile21_detail_A_6barrel_cold_header_closeup.png` | Finished. Not embedded: prints a personal name; shows the `ID 400 mm` shoulder screen, superseded (historical dimension) |
-| 23 | 25 Dec 2026 2:29 PM | Ship Station V3 leeward orbital view, first issue | archived copy of `ship_station_v3_leeward_orbit_x_2560x1440.png` | Superseded by row 28 |
-| 24 | 25 Dec 2026 3:03 PM | Ship Station Tile 21 curved hull orientation and shoulder vent | `04_ship_station_tile21_curved_hull_orientation.png` | Finished; no personal name; CONCEPT line present. Not embedded: its side cutaway draws the `90°` stub bend as fitting; that `PASS` is withdrawn (S3). The locked Rev 1.8 entry is `φ = 25°` with a `63°` bend |
-| 25 | 25 Dec 2026 3:44 PM | Ship Station V3 windward orbital zoom crop | `ship_station_v3_windward_orbit_x_ZOOM.png` | Pre-S39, cropped text; not used |
-| 26 | 25 Dec 2026 5:24 PM | Ship Station — Starship V3 leeward (180°) hero, S39 nose cap and barrel tips | `renders/01_ship_station_v3_leeward_hero_s39_2560x1440.png` | **Embedded, Figure 1.** No personal name; CONCEPT line present; docking housings labelled "female sockets" (S10) |
-| 27 | 25 Dec 2026 5:24 PM | Ship Station — Starship V3 windward orbital view, S39 nose cap | `renders/02_ship_station_v3_windward_orbit_x_s39_2560x1440.png` | **Embedded, Figure 2.** No personal name; CONCEPT line present |
-| 28 | 25 Dec 2026 5:27 PM | Ship Station — Starship V3 leeward orbital view, S39 nose cap | `renders/03_ship_station_v3_leeward_orbit_x_s39_2560x1440.png` | **Embedded, Figure 3.** No personal name; CONCEPT line present |
+| 3 | 24 Dec 2026 1:25 PM | Ship Rev 1.3 overview, pass 1 | `ship_station_rev13_p1_2560x1440.png` | Historical |
+| 4 | 24 Dec 2026 1:28 PM | Ship Tile 21 collector CAD, pass 1 | `ship_station_tile21_collector_cad.png` | Historical |
+| 5 | 24 Dec 2026 1:43 PM | Ship Rev 1.3 overview, pass 2 | `ship_station_rev13_p2_2560x1440.png` | Historical |
+| 6 | 24 Dec 2026 2:18 PM | Ship Rev 1.3 overview, pass 3 | `ship_station_rev13_p3_2560x1440.png` | Historical |
+| 7 | 24 Dec 2026 3:13 PM | Ship Rev 1.3 overview cutaway, pass 4 (GitHub render 01) | `ship_station_rev13_p4_2560x1440.png` | Historical; git-history render prints a personal name |
+| 8 | 24 Dec 2026 3:23 PM | Ship Tile 21 collector and shoulder duct cutaway, pass 2 (GitHub render 02) | `ship_station_tile21_collector_cad_p2.png` | Superseded geometry; git-history render prints trade names and a personal name, no CONCEPT line |
+| 9 | 24 Dec 2026 4:39 PM | Ship Tile 21 warmed N₂ gas exit path (GitHub render 03) | `ship_station_tile21_gas_exit_cad.png` | Superseded geometry; git-history render prints a personal name, no CONCEPT line |
+| 10 | 24 Dec 2026 4:44 PM | Ship Tile 21 welded cold inlet chokes (GitHub render 04) | `ship_station_tile21_chokes_cad.png` | Choke concept kept; git-history render prints a personal name |
+| 11 | 25 Dec 2026 9:54–9:55 AM | Ship Tile 21 sliding bracket 3D and schematic | bracket set | Single-rail bracket; superseded by twin tracks |
+| 12 | 25 Dec 2026 9:58–10:02 AM | Ship Tile 21 comb rail close-up, zone view, schematic | comb-rail set | Scalloped comb rail; superseded by flat-top T-slot bar |
+| 13 | 25 Dec 2026 10:23–10:28 AM | Ship Tile 21 rear lug close-up and cutaway | rear-lug set | Rear sliding lug concept kept |
+| 14 | 25 Dec 2026 10:48 AM | Ship Tile 21 segmented T-slot close-up | `03_ship_station_tile21_segmented_tslot_closeup.png` | Segmented T-slot kept |
+| 15 | 25 Dec 2026 10:48 AM | Ship Tile 21 collector vent close-up and schematic | `01_ship_station_tile21_collector_vent_closeup.png`, `02_…schematic.png` | Single round collector; superseded geometry |
+| 16 | 25 Dec 2026 11:07–11:18 AM | Ship Tile 21 tube 45° vents close-up and schematic | `03_ship_station_tile21_tube_45deg_vents_closeup.png`, `04_…schematic.png` | Discarded tube-side jet trade; paper record only |
+| 17 | 25 Dec 2026 1:04 PM | Ship Tile 21 assembly 3D cutaway, multi-barrel collector, standoffs and shoulder vent | `01_ship_station_tile21_collector_standoff_vent_3d.png` | Finished. Not embedded: prints a personal name, no CONCEPT line; shows the 4-barrel `OD 36.5 mm` header and `ID 400 mm` shoulder screen, both superseded (historical dimensions) |
+| 18 | 25 Dec 2026 1:04 PM | Ship Tile 21 assembly schematic, multi-barrel collector, standoffs and shoulder vent | `02_ship_station_tile21_collector_standoff_vent_schematic.png` | Finished. Not embedded: prints a personal name; superseded header and screen |
+| 19 | 25 Dec 2026 1:24 PM | Ship Tile 21 assembly schematic v2 | `02_ship_station_tile21_collector_standoff_vent_schematic_v2.png` | Finished. Not embedded: prints a personal name; shows the 4-barrel header |
+| 20 | 25 Dec 2026 1:47 PM | Ship S1: V3 leeward 180° port alignment | `01_ship_station_s1_v3_leeward_port_alignment.png` | Current geometry. Not embedded: prints a personal name, no CONCEPT line (S11) |
+| 21 | 25 Dec 2026 2:03 PM | Ship V3 leeward hero, first issue (locked 2:05 PM) | archived copy of `ship_station_v3_leeward_rev17_2560x1440.png` | Superseded by rows 26–28; the 2:05 PM lock no longer points to the current image (S9) |
+| 22 | 25 Dec 2026 2:12 PM | Ship Tile 21 unobstructed plan view, 6-barrel flush header, and Detail A close-up | `03_ship_station_tile21_plan_view_no_ramps_6barrel_flush.png`, `03_ship_station_tile21_detail_A_6barrel_cold_header_closeup.png` | Finished. Not embedded: prints a personal name; shows the `ID 400 mm` shoulder screen, superseded (historical dimension) |
+| 23 | 25 Dec 2026 2:29 PM | Ship V3 leeward orbital view, first issue | archived copy of `ship_station_v3_leeward_orbit_x_2560x1440.png` | Superseded by row 28 |
+| 24 | 25 Dec 2026 3:03 PM | Ship Tile 21 curved hull orientation and shoulder vent | `04_ship_station_tile21_curved_hull_orientation.png` | Finished; no personal name; CONCEPT line present. Not embedded: its side cutaway draws the `90°` stub bend as fitting; that `PASS` is withdrawn (S3). The locked Rev 1.8 entry is `φ = 25°` with a `63°` bend |
+| 25 | 25 Dec 2026 3:44 PM | Ship V3 windward orbital zoom crop | `ship_station_v3_windward_orbit_x_ZOOM.png` | Pre-S39, cropped text; not used |
+| 26 | 25 Dec 2026 5:24 PM | Ship — Starship V3 leeward (180°) hero, S39 nose cap and barrel tips | `renders/01_ship_v3_leeward_hero_s39_2560x1440.png` | **Embedded, Figure 1.** No personal name; CONCEPT line present; docking housings labelled "female sockets" (S10) |
+| 27 | 25 Dec 2026 5:24 PM | Ship — Starship V3 windward orbital view, S39 nose cap | `renders/02_ship_v3_windward_orbit_x_s39_2560x1440.png` | **Embedded, Figure 2.** No personal name; CONCEPT line present |
+| 28 | 25 Dec 2026 5:27 PM | Ship — Starship V3 leeward orbital view, S39 nose cap | `renders/03_ship_v3_leeward_orbit_x_s39_2560x1440.png` | **Embedded, Figure 3.** No personal name; CONCEPT line present |
+| 29 | 26 Dec 2026 2:17 PM | Ship Rev 1.9 Tile 21 collector CAD, pass 2, brand-cleaned (rigid nano-microporous board, recessed CD pins, ceramic caps) | `renders/29_ship_rev19_collector_cad_p2.png` | **Embedded, Figure 4 (Section 10.1A).** New file; the historical GitHub render `02_ship_station_tile21_collector_cad_p2.png` (row 8) is in git history. No personal name; CONCEPT line present. Signed off by Craig Hoenderop, 26 Dec 2026 |
+| 30 | 26 Dec 2026 2:17 PM | Ship Rev 1.9 windward stack and board-pin cross-section schematic (board, CD pins, ceramic caps) | `renders/30_ship_rev19_windward_stack_cross_section.png` | **Embedded, Figure 5 (Section 10.1A).** No personal name; CONCEPT line present. Signed off by Craig Hoenderop, 26 Dec 2026 |
 
 - **Rev 1.7 (25 Dec 2026, AEDT):** (opening list superseded in part, see the updates below) 25 Dec 2026 Tile 21 working baseline added in Section 16 (corrugated sheet removed, bare close-packed tubes, 4 zones, Split B1 tanks at 10.0 bar, Cv 80 + Cv 8 valves, segmented T-slot retention, 4-barrel flush cold header, 8-barrel collector with 5° refractory-clad ramps, twin tracks, leeward shoulder end vents with perforated vent screen); discarded trades (Section 16.9); open items (Section 17); chronological Ship Station render index (Section 18); brand names replaced by generic classes. Vent screen wall locked at `5.0 mm` conservative (Craig Hoenderop, 25 Dec 2026, 12:49 PM AEDT); `3.0 mm` kept as lightweight sensitivity only. Not locked at that date. **Update (25 Dec 2026, 1:24 PM AEDT, "Keep 'em both flush", Craig Hoenderop):** forward cold supply header switched to 6 side-by-side `OD 30.5 mm` (`ID 26.5 mm`, `2.0 mm` wall) barrels, strictly flush (`Z = 0` to `30.5 mm`), replacing the 4-barrel `OD 36.5 mm` header that sat `6.0 mm` inside the `304L` hull skin; aft hot collector and `5°` flush ramps locked at the 3D CAD minimum, `137.0 mm` proud / `1.566 m` run (`134.5 mm` / `1.537 m` at the tightest bracket floor); ramp mass `3,801 kg`, aero package `6,981 kg`, net `+3,151 kg` (`+3.15 t`) vs the removed `3,830 kg` corrugated sheet, plus `90.6–181.3 kg` vent screens; 6-barrel header mass delta `UNKNOWN`.  **Update (25 Dec 2026, Tsiolkovsky 6-barrel figures, folded in on Craig Hoenderop's 1:52 PM AEDT direction):** 6-barrel flow area `3,309 mm²` (`99.7%` of `3,318 mm²`), axial width `183 mm` touching (`~210 mm` with `5 mm` ferrule gap), hoop stress `6.62 / 26.5 MPa` at `10 bar` / `4×`, bare barrel mass `484.8 kg` (`+93.5 kg` over 4-barrel); net **`+3,244.5 kg` (`+3.24 t`)** bare, excluding ferrules / bosses and vent screens. Fabrication baseline: vacuum-brazed `316H` barrel-and-ferrule segments (Section 16.4). Ship Station S1 V3 leeward schematic referenced (Section 16.10, Section 18). 
 
@@ -915,3 +999,5 @@ Times are AEDT. Rev 1.8 lists files by name only; private box paths are removed.
 - **Update (25 Dec 2026, ~5:04 PM AEDT, Craig Hoenderop, Ship 39 leeward photo):** Nosecone tile-boundary correction added (Section 16.12, revision note, Section 1 Rev 1.7 status line, Section 17 item 15): full-wrap tiled nose cap onto the leeward side, sweeping down around the forward-flap hinge fairings; forward-flap leeward faces bare stainless steel; leeward barrel face bare stainless steel; aft flaps and aft-flap hinge fairings tiled. Geometric note only; no area, mass or LN₂ figure changed; thermal-zone area re-check flagged for Allen. 
 
 - **Rev 1.8 (26 Dec 2026, AEDT):** Corrects the Rev 1.7 record against the overnight audit of 25 Dec 2026 (S1–S22). S1 locked to Option A: Split B1 `28.68 t` usable, `9,244.0 kg` dry, `38.882 t` wet. Option B kept only as the discarded alternative (Section 1A.1). Flight 16 coolant closure and descent-soak note added (Section 16.13). Tube-to-barrel `90°` bend `PASS` withdrawn. Crown stack resolved: open-field `30.5 mm`, with a `10.0 mm` step-down under the collector. Locked `φ = 25°` / `63°` entry (Section 1A.2). S1, S3 and S4 locked by Craig Hoenderop's "fix all" on 26 Dec 2026. Vent wording unified to 8 stations, 64 tips. Baseline statements added (reentry angle unchanged, no composite pressure vessels, female sockets). Section 1 rewritten around the Section 16 design. Three S39 renders embedded, earliest first; render index updated. Personal name removed from the header; CONCEPT line added under the title; private box paths removed; `CONDITIONAL` / `TIGHT` replaced. Published 26 Dec 2026 (AEDT) on `Craignut/Starship-Active-Cooling`, signed off by Craig Hoenderop. S1 Option A, S3 and S4 are locked.
+
+- **Rev 1.9 (26 Dec 2026, AEDT):** Published on GitHub (`Craignut/Starship-Active-Cooling`), 26 Dec 2026 — signed off by Craig Hoenderop. Windward hull-side board specified as the `10.5 mm` rigid `100%` inorganic nano-microporous refractory board (`1200 °C` grade), retained by CD stud-welded `Ø3.5–4.0 mm` `316L` pins (`ASSUMED` screening basis) with `Ø20–25 mm` ceramic caps (Section 10.1A). Governing acreage peak `231.2 °C` at `400 kg/m³`, `7.2 °C` cooler than Rev 1.8 `238.4 °C`. Nominal board mass `2,159.6 kg` net, `0.0 kg` delta against Rev 1.8. Final polish and clean-wording audit on 26 Dec 2026: pin screening basis stated, figure slots added for the brand-cleaned collector CAD and the new Rev 1.9 cross-section schematic. Both Rev 1.9 Blender schematics signed off by Craig Hoenderop on 26 Dec 2026 and embedded as Figure 4 and Figure 5 (Section 10.1A; render index rows 29 and 30). Published on GitHub (`Craignut/Starship-Active-Cooling`), 26 Dec 2026, signed off by Craig Hoenderop. The §10.1A open engineering items (3-D post-foot recheck, CD-pin weld-foot check, coupon tests) remain open.
